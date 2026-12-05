@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="浏览和搜索 Tate Code 的项目插件，查看用途、权限与安装方式。">
   <title>Tate Code 插件目录</title>
-  <link rel="stylesheet" href="directory.css?v=3">
-  <script src="directory.js?v=3" defer></script>
+  <link rel="stylesheet" href="directory.css?v=4">
+  <script src="directory.js?v=4" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -148,12 +148,12 @@
   <section class="plugin-group" data-category="cloud" aria-labelledby="group-cloud">
     <h2 id="group-cloud">云运维</h2>
     <ul class="plugin-grid">
-      <li data-plugin="tate-private-network-checklist" data-version="1.0.0" data-download="catalog/packages/tate-private-network-checklist-1.0.0.zip" data-example="请用「云私网核对清单」读取包内检查项，按已确认、待确认整理现有内网证据。" data-tool="read_plugin_reference" data-endpoint="">
+      <li data-plugin="tate-private-network-checklist" data-version="1.1.0" data-download="catalog/packages/tate-private-network-checklist-1.1.0.zip" data-example="请用「云私网核对清单」读取包内检查项，按已确认、待确认整理现有内网证据。" data-tool="read_plugin_reference" data-endpoint="">
         <article class="plugin-card">
           <h3><a href="?plugin=tate-private-network-checklist" class="plugin-link">云私网核对清单</a></h3>
           <p>通过包内 MCP 工具读取核对清单，按地域、端点、路由和用量整理私网证据。</p>
           <span class="plugin-capability">含 MCP 工具</span>
-          <noscript><a href="catalog/packages/tate-private-network-checklist-1.0.0.zip">下载插件包</a></noscript>
+          <noscript><a href="catalog/packages/tate-private-network-checklist-1.1.0.zip">下载插件包</a></noscript>
         </article>
       </li>
       <li data-plugin="tate-private-path-inventory" data-version="1.0.0" data-download="catalog/packages/tate-private-path-inventory-1.0.0.zip" data-example="请使用「云内网访问路径查验」依据已授权证据核对 DNS、VPC 和实际访问路径。">
@@ -293,7 +293,7 @@
     </ol>
     <div class="actions">
       <a class="primary" href="trust-descriptor.json" download>下载信任描述文件</a>
-      <a href="https://gcore.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/online-index.json">查看签名索引</a>
+      <a href="https://cdn.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/current-index.json">查看签名索引</a>
     </div>
     <p class="fingerprint">公钥指纹 <code>50c35086a1141eb034840a169cbd1f25268a96725ab5011a7d9b097a8c1bcd18</code></p>
   </section>
@@ -341,6 +341,12 @@
       </ol>
       <a href="trust-descriptor.json" download>下载信任描述文件</a>
     </section>
+    <details class="version-panel" id="version-panel">
+      <summary>版本记录与校验</summary>
+      <p class="release-notice" id="release-notice" role="status">正在读取已签名的版本记录。</p>
+      <ul id="release-list" class="release-list"></ul>
+      <p class="release-guide">更新时先刷新 Tate 目录，然后在「发现」打开对应插件并选择「验证并更新」。需要回滚时，在「已安装 → 可恢复归档」选择上一版本。外部 MCP 许可按包版本重新核对。</p>
+    </details>
     <p class="copy-status" id="copy-status" role="status"></p>
   </div>
 </dialog>

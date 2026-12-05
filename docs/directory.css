@@ -66,5 +66,12 @@ dialog::backdrop { background: #102a39a8; }
 .mcp-detail code { overflow-wrap: anywhere; }
 #detail-endpoint { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; }
 .copy-status:not(:empty) { margin-top: .6rem; color: var(--accent); }
+.version-panel { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .65rem; }
+.version-panel summary { cursor: pointer; font-weight: 650; }
+.release-notice, .release-guide { margin-top: .6rem; color: var(--muted); font-size: .86rem; }
+.release-list { list-style: none; padding: 0; margin: 0; }
+.release-list > li { margin-top: .7rem; padding: .65rem .75rem; background: var(--soft); border-radius: .5rem; }
+.release-list code { display: block; overflow-wrap: anywhere; font-size: .78rem; color: var(--muted); }
+.release-list ul { padding-inline-start: 1.2rem; margin: .4rem 0; font-size: .9rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 520px) { #search-form kbd { display: none; } .plugin-grid { grid-template-columns: 1fr; } }

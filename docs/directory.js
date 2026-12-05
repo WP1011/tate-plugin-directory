@@ -15,6 +15,9 @@ let currentFilter = 'all';
 let currentType = 'all';
 let activePlugin;
 let signedEntries = new Map();
+let versionHistory = new Map();
+let historyStatus = 'pending';
+const releaseDay = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'medium' });
 
 const cards = groups.flatMap(group => [...group.querySelectorAll('[data-plugin]')].map(element => ({
   element,
@@ -73,6 +76,36 @@ function renderRelease() {
   const download = document.querySelector('#detail-download');
   download.href = release?.packageUrl ?? activePlugin.download;
   setText('#detail-version', release?.version ?? activePlugin.element.dataset.version);
+  renderHistory(release);
+}
+
+function renderHistory(current) {
+  const list = document.querySelector('#release-list');
+  list.replaceChildren();
+  if (historyStatus !== 'verified') {
+    setText('#release-notice', historyStatus === 'pending' ? '正在核对版本记录。' : '暂无法核验版本记录。');
+    return;
+  }
+  setText('#release-notice', '已核验版本记录签名。');
+  for (const release of versionHistory.get(activePlugin.id)) {
+    const item = document.createElement('li');
+    const heading = document.createElement('strong');
+    const currentLabel = release.version === current.version ? ' · 当前版本' : '';
+    heading.textContent = `v${release.version}${currentLabel} · ${releaseDay.format(release.releasedAtMs)}`;
+    const changes = document.createElement('ul');
+    for (const change of release.changes) {
+      const line = document.createElement('li');
+      line.textContent = change;
+      changes.append(line);
+    }
+    const hash = document.createElement('code');
+    hash.textContent = `SHA-256 ${release.packageSha256}`;
+    const link = document.createElement('a');
+    link.href = release.packageUrl;
+    link.textContent = `下载 v${release.version} ZIP`;
+    item.append(heading, changes, hash, link);
+    list.append(item);
+  }
 }
 
 function showDetail(card) {
@@ -92,6 +125,7 @@ function showDetail(card) {
   document.querySelector('#mcp-detail').hidden = !card.tool;
   document.querySelector('#detail-endpoint').hidden = !card.endpoint;
   document.querySelector('#install-mcp').hidden = !card.endpoint;
+  document.querySelector('#version-panel').open = false;
   renderRelease();
   copyStatus.textContent = '';
   installGuide.hidden = true;
@@ -176,22 +210,69 @@ async function readJson(url) {
   return response.json();
 }
 
+async function verifyEnvelope(envelope, key) {
+  const bytes = decode(envelope.payloadBase64);
+  if (envelope.schemaVersion !== 1
+      || !await crypto.subtle.verify('Ed25519', key, decode(envelope.signatureBase64), bytes)) {
+    throw new Error('Signature invalid');
+  }
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+}
+
+function validPackage(item, origin) {
+  const url = new URL(item.packageUrl);
+  return /^[0-9]+\.[0-9]+\.[0-9]+$/.test(item.version) && item.kind === 'skill'
+    && /^[a-f0-9]{64}$/.test(item.packageSha256) && /^[a-f0-9]{64}$/.test(item.bundleSha256)
+    && Number.isSafeInteger(item.packageSize) && item.packageSize > 0 && item.packageSize <= 20 * 1024 * 1024
+    && url.origin === origin && url.protocol === 'https:' && !url.username && !url.password && !url.search && !url.hash
+    && url.pathname.endsWith(`/${item.id}-${item.version}.zip`);
+}
+
+async function loadHistory(key, index, origin) {
+  try {
+    const history = await verifyEnvelope(await readJson('catalog/release-history.json'), key);
+    if (history.schemaVersion !== 1 || history.catalogId !== index.catalogId || history.generation !== index.generation
+        || !Array.isArray(history.releases) || history.releases.length > 2048) throw new Error('History does not match index');
+    const versions = new Map();
+    for (const item of history.releases) {
+      const rows = versions.get(item.id) ?? [];
+      if (!signedEntries.has(item.id) || !validPackage(item, origin) || rows.some(row => row.version === item.version)
+          || !Number.isSafeInteger(item.releasedAtMs) || item.releasedAtMs < 0 || item.releasedAtMs > index.generatedAtMs
+          || !Array.isArray(item.changes) || !item.changes.length
+          || item.changes.some(change => typeof change !== 'string' || !change.trim() || change.length > 240)) {
+        throw new Error('Invalid release record');
+      }
+      rows.push(item);
+      versions.set(item.id, rows);
+    }
+    for (const current of signedEntries.values()) {
+      const rows = versions.get(current.id) ?? [];
+      rows.sort((left, right) => right.releasedAtMs - left.releasedAtMs);
+      const latest = rows[0];
+      if (!latest || latest.version !== current.version || latest.packageUrl !== current.packageUrl
+          || latest.packageSha256 !== current.packageSha256 || latest.bundleSha256 !== current.bundleSha256
+          || latest.packageSize !== current.packageSize) throw new Error('Current release does not match signed index');
+    }
+    versionHistory = versions;
+    historyStatus = 'verified';
+  } catch {
+    historyStatus = 'unavailable';
+  }
+  if (activePlugin) renderRelease();
+}
+
 async function verifyCatalog() {
   try {
     const [trust, envelope] = await Promise.all([
       readJson('trust-descriptor.json'),
-      readJson('catalog/tate-index.json'),
+      readJson('catalog/current-index.json'),
     ]);
     if (trust.schemaVersion !== 1 || envelope.schemaVersion !== 1) throw new Error('Unexpected directory version');
     const rawKey = decode(trust.publicKeyBase64);
     const fingerprint = hex(await crypto.subtle.digest('SHA-256', rawKey));
     if (fingerprint !== document.querySelector('.fingerprint code').textContent.trim()) throw new Error('Key changed');
     const key = await crypto.subtle.importKey('raw', rawKey, 'Ed25519', false, ['verify']);
-    const bytes = decode(envelope.payloadBase64);
-    if (!await crypto.subtle.verify('Ed25519', key, decode(envelope.signatureBase64), bytes)) {
-      throw new Error('Index signature invalid');
-    }
-    const payload = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    const payload = await verifyEnvelope(envelope, key);
     if (payload.schemaVersion !== 1 || payload.catalogId !== trust.catalogId
         || !Number.isSafeInteger(payload.generation) || payload.generation < 1
         || !Number.isSafeInteger(payload.generatedAtMs) || !Number.isSafeInteger(payload.expiresAtMs)
@@ -202,12 +283,10 @@ async function verifyCatalog() {
     const entries = new Map();
     for (const item of payload.plugins) {
       const card = byId.get(item.id);
-      const url = new URL(item.packageUrl);
       if (!card || entries.has(item.id) || card.name !== item.name || card.description !== item.description
           || item.version !== card.element.dataset.version || item.kind !== 'skill'
           || item.capabilities.join(',') !== (card.endpoint ? 'agent_instructions,mcp_tools' : card.tool ? 'agent_instructions,mcp_tools,references' : 'agent_instructions')
-          || url.protocol !== 'https:' || url.origin !== origin || url.username || url.password || url.search || url.hash
-          || !url.pathname.endsWith(`/${item.id}-${item.version}.zip`)) throw new Error('Catalog item invalid');
+          || !validPackage(item, origin)) throw new Error('Catalog item invalid');
       entries.set(item.id, item);
     }
     const expires = new Intl.DateTimeFormat('zh-CN', {
@@ -215,12 +294,17 @@ async function verifyCatalog() {
     }).format(payload.expiresAtMs);
     if (payload.expiresAtMs <= Date.now()) {
       status.textContent = `签名已过期（北京时间 ${expires}），续签后可在 Tate 安装。`;
+      historyStatus = 'unavailable';
+      if (activePlugin) renderRelease();
       return;
     }
     signedEntries = entries;
     status.textContent = `索引签名有效 · 北京时间 ${expires} 到期`;
     if (activePlugin) renderRelease();
+    await loadHistory(key, payload, origin);
   } catch {
+    historyStatus = 'unavailable';
+    if (activePlugin) renderRelease();
     status.textContent = '网页暂无法核验签名。导入时由 Tate 客户端核对。';
   }
 }
