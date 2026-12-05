@@ -4,7 +4,7 @@
 
 - [浏览目录](https://wp1011.github.io/tate-plugin-directory/)
 - [信任描述文件](https://wp1011.github.io/tate-plugin-directory/trust-descriptor.json)
-- [签名索引](https://wp1011.github.io/tate-plugin-directory/catalog/index.json)
+- [签名索引](https://gcore.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/tate-index.json)
 
 在 Tate 打开「插件・技能 → 来源与导入」，选择信任描述文件，核对并确认公钥指纹，然后刷新目录。
 

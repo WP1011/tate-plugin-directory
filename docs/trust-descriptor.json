@@ -1,7 +1,1 @@
-{
-  "schemaVersion": 1,
-  "catalogId": "tate-online-stable",
-  "name": "Tate Code 线上插件目录",
-  "indexUrl": "https://wp1011.github.io/tate-plugin-directory/catalog/index.json",
-  "publicKeyBase64": "fihjQzIkUSvL0Ha7ZvENEL2UzUIA1ensMZuVU9ftpcY="
-}
+{"schemaVersion":1,"catalogId":"tate-online-stable","name":"Tate Code 线上插件目录","indexUrl":"https://gcore.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/tate-index.json","publicKeyBase64":"fihjQzIkUSvL0Ha7ZvENEL2UzUIA1ensMZuVU9ftpcY="}
