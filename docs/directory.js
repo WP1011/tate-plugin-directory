@@ -2,6 +2,7 @@ const searchControls = document.querySelector('#search-controls');
 const form = document.querySelector('#search-form');
 const search = document.querySelector('#plugin-search');
 const filters = [...document.querySelectorAll('[data-filter]')];
+const typeFilters = [...document.querySelectorAll('[data-type]')];
 const groups = [...document.querySelectorAll('.plugin-group')];
 const resultCount = document.querySelector('#result-count');
 const empty = document.querySelector('#empty');
@@ -11,6 +12,7 @@ const showInstall = document.querySelector('#show-install');
 const copyStatus = document.querySelector('#copy-status');
 const status = document.querySelector('#signature-status');
 let currentFilter = 'all';
+let currentType = 'all';
 let activePlugin;
 let signedEntries = new Map();
 
@@ -24,6 +26,8 @@ const cards = groups.flatMap(group => [...group.querySelectorAll('[data-plugin]'
   description: element.querySelector('p').textContent.trim(),
   category: group.querySelector('h2').textContent.trim(),
   example: element.dataset.example,
+  tool: element.dataset.tool ?? '',
+  endpoint: element.dataset.endpoint ?? '',
 })));
 const byId = new Map(cards.map(card => [card.id, card]));
 const normalize = value => value.normalize('NFKC').toLocaleLowerCase().trim();
@@ -36,8 +40,9 @@ function filterDirectory() {
     const inCategory = currentFilter === 'all' || currentFilter === group.dataset.category;
     let count = 0;
     for (const card of cards.filter(candidate => candidate.group === group)) {
-      const searchable = normalize([card.name, card.category, card.description, card.id].join(' '));
-      const matches = inCategory && terms.every(term => searchable.includes(term));
+      const searchable = normalize([card.name, card.category, card.description, card.id, card.tool].join(' '));
+      const isType = currentType === 'all' || (card.tool ? currentType === 'mcp' : currentType === 'skill');
+      const matches = inCategory && isType && terms.every(term => searchable.includes(term));
       card.element.hidden = !matches;
       if (matches) count += 1;
     }
@@ -52,6 +57,12 @@ function filterDirectory() {
 function selectFilter(filter) {
   currentFilter = filter;
   for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+  filterDirectory();
+}
+
+function selectType(type) {
+  currentType = type;
+  for (const button of typeFilters) button.setAttribute('aria-pressed', String(button.dataset.type === type));
   filterDirectory();
 }
 
@@ -71,6 +82,16 @@ function showDetail(card) {
   setText('#detail-description', card.description);
   setText('#example-text', card.example);
   setText('#install-plugin-name', card.name);
+  setText('#detail-content', card.tool ? '1 项 Skill · 1 项 MCP 工具' : '1 项 Skill');
+  setText('#detail-account', card.endpoint ? '公开服务 · 无需账号 · 需要工具许可' : '包内无外部账号连接');
+  setText('#detail-tool', card.tool);
+  setText('#detail-endpoint-url', card.endpoint);
+  setText('#detail-mcp-help', card.endpoint
+    ? '你允许的查询参数会发送到下方服务，调用前由 Tate 核对工具许可。'
+    : '读取插件包内的核对清单，无需外部服务地址。');
+  document.querySelector('#mcp-detail').hidden = !card.tool;
+  document.querySelector('#detail-endpoint').hidden = !card.endpoint;
+  document.querySelector('#install-mcp').hidden = !card.endpoint;
   renderRelease();
   copyStatus.textContent = '';
   installGuide.hidden = true;
@@ -86,14 +107,19 @@ function syncDetail() {
 }
 
 searchControls.hidden = false;
+document.querySelector('#type-filters').hidden = false;
 form.addEventListener('submit', event => event.preventDefault());
 search.addEventListener('input', filterDirectory);
 for (const button of filters) {
   button.addEventListener('click', () => selectFilter(button.dataset.filter));
 }
+for (const button of typeFilters) {
+  button.addEventListener('click', () => selectType(button.dataset.type));
+}
 document.querySelector('#clear-filters').addEventListener('click', () => {
   search.value = '';
   selectFilter('all');
+  selectType('all');
   search.focus();
 });
 document.addEventListener('keydown', event => {
@@ -129,12 +155,14 @@ showInstall.addEventListener('click', () => {
 });
 detail.querySelectorAll('[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
-    const copyingLink = button.dataset.copy === 'link';
+    const kind = button.dataset.copy;
+    const value = { link: location.href, example: activePlugin.example, endpoint: activePlugin.endpoint }[kind];
+    const label = { link: '详情链接', example: '任务示例', endpoint: 'HTTPS 地址' }[kind];
     try {
-      await navigator.clipboard.writeText(copyingLink ? location.href : activePlugin.example);
-      copyStatus.textContent = copyingLink ? '已复制详情链接。' : '已复制任务示例。';
+      await navigator.clipboard.writeText(value);
+      copyStatus.textContent = `已复制${label}。`;
     } catch {
-      copyStatus.textContent = copyingLink ? '复制失败，可从浏览器地址栏复制链接。' : '复制失败，可选中示例文字手动复制。';
+      copyStatus.textContent = kind === 'link' ? '复制失败，可从浏览器地址栏复制链接。' : `复制失败，可手动选中${label}并复制。`;
     }
   });
 });
@@ -177,7 +205,7 @@ async function verifyCatalog() {
       const url = new URL(item.packageUrl);
       if (!card || entries.has(item.id) || card.name !== item.name || card.description !== item.description
           || item.version !== card.element.dataset.version || item.kind !== 'skill'
-          || item.capabilities.length !== 1 || item.capabilities[0] !== 'agent_instructions'
+          || item.capabilities.join(',') !== (card.endpoint ? 'agent_instructions,mcp_tools' : card.tool ? 'agent_instructions,mcp_tools,references' : 'agent_instructions')
           || url.protocol !== 'https:' || url.origin !== origin || url.username || url.password || url.search || url.hash
           || !url.pathname.endsWith(`/${item.id}-${item.version}.zip`)) throw new Error('Catalog item invalid');
       entries.set(item.id, item);

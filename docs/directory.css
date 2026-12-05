@@ -43,6 +43,7 @@ h2 { font-size: 1.3rem; margin-bottom: .55rem; }
 .plugin-card h3 { font-size: 1.06rem; margin-bottom: .45rem; }
 .plugin-card p { font-size: .9rem; }
 .plugin-card noscript a { position: relative; z-index: 1; }
+.plugin-capability { display: inline-block; margin-top: .6rem; padding: .05rem .4rem; border-radius: .35rem; background: #dff3ed; color: #074d41; font-size: .8rem; }
 .source { margin-top: 1.6rem; }
 .source ol, #install-guide ol { padding-inline-start: 1.35rem; margin-block: .55rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }
@@ -62,6 +63,8 @@ dialog::backdrop { background: #102a39a8; }
 .example, #install-guide { margin-block: .9rem; border: 1px solid var(--line); border-radius: .6rem; padding: .8rem; }
 .example h3, #install-guide h3 { font-size: 1rem; }
 .example p { margin-block: .35rem .55rem; }
+.mcp-detail code { overflow-wrap: anywhere; }
+#detail-endpoint { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; }
 .copy-status:not(:empty) { margin-top: .6rem; color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 520px) { #search-form kbd { display: none; } .plugin-grid { grid-template-columns: 1fr; } }

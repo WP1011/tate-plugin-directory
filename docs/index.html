@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="浏览和搜索 Tate Code 的项目插件，查看用途、权限与安装方式。">
   <title>Tate Code 插件目录</title>
-  <link rel="stylesheet" href="directory.css?v=2">
-  <script src="directory.js?v=2" defer></script>
+  <link rel="stylesheet" href="directory.css?v=3">
+  <script src="directory.js?v=3" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -40,7 +40,12 @@
         <button type="button" data-filter="automation" aria-pressed="false">桌面与自动化</button>
       </div>
     </div>
-    <p class="results" id="result-count" role="status" aria-live="polite">24 个插件 · 8 个分类</p>
+    <div class="filters" id="type-filters" role="group" aria-label="按能力筛选" hidden>
+      <button type="button" data-type="all" aria-pressed="true">全部能力</button>
+      <button type="button" data-type="skill" aria-pressed="false">仅 Skill</button>
+      <button type="button" data-type="mcp" aria-pressed="false">包含 MCP 工具</button>
+    </div>
+    <p class="results" id="result-count" role="status" aria-live="polite">27 个插件 · 8 个分类</p>
     <div id="empty" class="empty" hidden>
       <p>没有找到符合条件的插件。</p>
       <button type="button" id="clear-filters">清除筛选</button>
@@ -49,6 +54,22 @@
   <section class="plugin-group" data-category="dev" aria-labelledby="group-dev">
     <h2 id="group-dev">开发与交付</h2>
     <ul class="plugin-grid">
+      <li data-plugin="tate-public-repo-wiki" data-version="1.0.0" data-download="catalog/packages/tate-public-repo-wiki-1.0.0.zip" data-example="请使用「开源仓库文档导航」读取 openai/openai-python 的公开文档目录，找出客户端初始化和流式响应的相关章节。" data-tool="read_wiki_structure" data-endpoint="https://mcp.deepwiki.com/mcp">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-public-repo-wiki" class="plugin-link">开源仓库文档导航</a></h3>
+          <p>用 DeepWiki 读取公开 GitHub 仓库的文档目录，定位入口、模块和可核查的来源。</p>
+          <span class="plugin-capability">含 MCP 工具</span>
+          <noscript><a href="catalog/packages/tate-public-repo-wiki-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-microsoft-learn-docs" data-version="1.0.0" data-download="catalog/packages/tate-microsoft-learn-docs-1.0.0.zip" data-example="请使用「Microsoft Learn 官方文档查询」检索 WebView2 初始化和用户数据目录的说明，给出处置步骤和官方链接。" data-tool="microsoft_docs_search" data-endpoint="https://learn.microsoft.com/api/mcp">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-microsoft-learn-docs" class="plugin-link">Microsoft Learn 官方文档查询</a></h3>
+          <p>用 Microsoft Learn MCP 检索 Windows、WebView2、.NET 和 Microsoft 平台的官方文档。</p>
+          <span class="plugin-capability">含 MCP 工具</span>
+          <noscript><a href="catalog/packages/tate-microsoft-learn-docs-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
       <li data-plugin="tate-pr-release-trace" data-version="1.0.0" data-download="catalog/packages/tate-pr-release-trace-1.0.0.zip" data-example="请使用「跨仓库 PR 交付核验」检查这个发布涉及的 PR，把提交、CI 和产物哈希列在一起。">
         <article class="plugin-card">
           <h3><a href="?plugin=tate-pr-release-trace" class="plugin-link">跨仓库 PR 交付核验</a></h3>
@@ -127,6 +148,14 @@
   <section class="plugin-group" data-category="cloud" aria-labelledby="group-cloud">
     <h2 id="group-cloud">云运维</h2>
     <ul class="plugin-grid">
+      <li data-plugin="tate-private-network-checklist" data-version="1.0.0" data-download="catalog/packages/tate-private-network-checklist-1.0.0.zip" data-example="请用「云私网核对清单」读取包内检查项，按已确认、待确认整理现有内网证据。" data-tool="read_plugin_reference" data-endpoint="">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-private-network-checklist" class="plugin-link">云私网核对清单</a></h3>
+          <p>通过包内 MCP 工具读取核对清单，按地域、端点、路由和用量整理私网证据。</p>
+          <span class="plugin-capability">含 MCP 工具</span>
+          <noscript><a href="catalog/packages/tate-private-network-checklist-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
       <li data-plugin="tate-private-path-inventory" data-version="1.0.0" data-download="catalog/packages/tate-private-path-inventory-1.0.0.zip" data-example="请使用「云内网访问路径查验」依据已授权证据核对 DNS、VPC 和实际访问路径。">
         <article class="plugin-card">
           <h3><a href="?plugin=tate-private-path-inventory" class="plugin-link">云内网访问路径查验</a></h3>
@@ -277,12 +306,21 @@
     </div>
     <p id="detail-description" class="detail-description"></p>
     <dl class="metadata">
-      <div><dt>内容</dt><dd>1 项 Skill</dd></div>
+      <div><dt>内容</dt><dd id="detail-content">1 项 Skill</dd></div>
       <div><dt>版本</dt><dd id="detail-version"></dd></div>
       <div><dt>目录来源</dt><dd>Tate 签名目录</dd></div>
-      <div><dt>账号与连接</dt><dd>包内无外部账号连接</dd></div>
+      <div><dt>账号与连接</dt><dd id="detail-account">包内无外部账号连接</dd></div>
     </dl>
     <p class="permissions">运行技能时沿用 Tate 的工具和操作权限。</p>
+    <section class="example mcp-detail" id="mcp-detail" aria-labelledby="mcp-title" hidden>
+      <h3 id="mcp-title">MCP 工具</h3>
+      <code id="detail-tool"></code>
+      <p id="detail-mcp-help"></p>
+      <div id="detail-endpoint" hidden>
+        <code id="detail-endpoint-url"></code>
+        <button type="button" data-copy="endpoint" class="secondary">复制 HTTPS 地址</button>
+      </div>
+    </section>
     <section class="example" aria-labelledby="example-title">
       <h3 id="example-title">使用示例</h3>
       <p id="example-text"></p>
@@ -298,6 +336,7 @@
       <ol>
         <li>若尚未添加此目录，在 Tate 的「来源与导入」导入信任描述文件，核对指纹后刷新目录。</li>
         <li>在「发现」搜索 <strong id="install-plugin-name"></strong>，打开详情并确认安装。</li>
+        <li id="install-mcp" hidden>在「已安装 → 连接许可」填入该 HTTPS 地址，勾选详情中的工具，确认后保存许可。</li>
         <li>安装后，新建 Tate 任务并输入上面的使用示例。</li>
       </ol>
       <a href="trust-descriptor.json" download>下载信任描述文件</a>
