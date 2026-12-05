@@ -265,7 +265,7 @@ async function verifyCatalog() {
   try {
     const [trust, envelope] = await Promise.all([
       readJson('trust-descriptor.json'),
-      readJson('catalog/current-index.json'),
+      readJson('catalog/version-index.json'),
     ]);
     if (trust.schemaVersion !== 1 || envelope.schemaVersion !== 1) throw new Error('Unexpected directory version');
     const rawKey = decode(trust.publicKeyBase64);

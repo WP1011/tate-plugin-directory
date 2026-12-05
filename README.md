@@ -4,7 +4,7 @@
 
 - [浏览目录](https://wp1011.github.io/tate-plugin-directory/)
 - [信任描述文件](https://wp1011.github.io/tate-plugin-directory/trust-descriptor.json)
-- [签名索引](https://cdn.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/current-index.json)
+- [签名索引](https://gcore.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/version-index.json)
 
 在线目录可按名称、用途和插件 ID 搜索。点击卡片可查看技能内容、连接要求、可复制的任务示例和安装步骤。
 
