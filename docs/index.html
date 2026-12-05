@@ -1,12 +1,309 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tate Code 签名插件目录"><title>Tate Code 线上插件目录</title>
-<link rel="stylesheet" href="directory.css"></head>
-<body><header><div class="wrap"><p class="brand">Tate Code</p><h1>线上插件目录</h1>
-<p>24 个项目技能，8 个分类</p>
-<div class="actions"><a class="primary" href="trust-descriptor.json" download>下载目录信任描述文件</a><a href="https://gcore.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/tate-index.json">查看签名索引</a></div>
-<p class="help">在 Tate 的「插件・技能 → 来源与导入」选择信任描述文件，确认指纹后刷新目录。</p>
-</div></header>
-<main class="wrap"><nav aria-label="按用途浏览"><a href="#dev">开发与交付 <span>3</span></a><a href="#media">换月音乐与视频 <span>3</span></a><a href="#miniapp">微信小程序 <span>3</span></a><a href="#cloud">云运维 <span>3</span></a><a href="#engineering">工程与采购 <span>3</span></a><a href="#collaboration">设计与协作 <span>3</span></a><a href="#office">文档与数据 <span>3</span></a><a href="#automation">桌面与自动化 <span>3</span></a></nav><section id="dev"><h2>开发与交付</h2><ul><li><article><h3>跨仓库 PR 交付核验</h3><p>核对多个仓库的 PR、依赖版本、CI 与发布产物对应关系。</p><a href="catalog/packages/tate-pr-release-trace-1.0.0.zip">下载插件包 <span class="sr-only">跨仓库 PR 交付核验</span></a></article></li><li><article><h3>API 契约与兼容性核对</h3><p>对比 API 请求、错误码和响应字段，核对旧客户端兼容性。</p><a href="catalog/packages/tate-api-contract-drift-1.0.0.zip">下载插件包 <span class="sr-only">API 契约与兼容性核对</span></a></article></li><li><article><h3>发布版本证据核验</h3><p>从安装程序、版本清单和实机读回核对已发布版本。</p><a href="catalog/packages/tate-public-release-evidence-1.0.0.zip">下载插件包 <span class="sr-only">发布版本证据核验</span></a></article></li></ul></section><section id="media"><h2>换月音乐与视频</h2><ul><li><article><h3>生成任务状态与恢复核验</h3><p>追踪歌曲或视频任务的提交、刷新恢复、取消、重试和结果归属。</p><a href="catalog/packages/tate-generation-state-audit-1.0.0.zip">下载插件包 <span class="sr-only">生成任务状态与恢复核验</span></a></article></li><li><article><h3>试听、下载与媒体交付核验</h3><p>核对音视频兼容性、拖动播放、完整下载和文件匹配。</p><a href="catalog/packages/tate-media-delivery-audit-1.0.0.zip">下载插件包 <span class="sr-only">试听、下载与媒体交付核验</span></a></article></li><li><article><h3>歌词时间轴与字幕导出复核</h3><p>逐段抽查歌词时间轴、字幕编码和导出成片。</p><a href="catalog/packages/tate-subtitle-export-check-1.0.0.zip">下载插件包 <span class="sr-only">歌词时间轴与字幕导出复核</span></a></article></li></ul></section><section id="miniapp"><h2>微信小程序</h2><ul><li><article><h3>小程序版本提审与回读</h3><p>核对小程序包版本、隐私指引、提审资料和渠道状态。</p><a href="catalog/packages/tate-miniapp-release-readback-1.0.0.zip">下载插件包 <span class="sr-only">小程序版本提审与回读</span></a></article></li><li><article><h3>小程序隐私授权流程验收</h3><p>用测试账号核对授权、拒绝、撤销和数据最小化。</p><a href="catalog/packages/tate-miniapp-consent-flow-1.0.0.zip">下载插件包 <span class="sr-only">小程序隐私授权流程验收</span></a></article></li><li><article><h3>活动报名与名额并发核验</h3><p>用测试环境核对报名重复提交、剩余名额、取消与恢复。</p><a href="catalog/packages/tate-miniapp-event-idempotency-1.0.0.zip">下载插件包 <span class="sr-only">活动报名与名额并发核验</span></a></article></li></ul></section><section id="cloud"><h2>云运维</h2><ul><li><article><h3>云内网访问路径查验</h3><p>按地域、VPC、DNS 和服务端回读核对云资源的实际访问路径。</p><a href="catalog/packages/tate-private-path-inventory-1.0.0.zip">下载插件包 <span class="sr-only">云内网访问路径查验</span></a></article></li><li><article><h3>免费额度与账单核对</h3><p>对齐云资源用量、免费包有效期、剩余额度和账单条目。</p><a href="catalog/packages/tate-cloud-usage-reconcile-1.0.0.zip">下载插件包 <span class="sr-only">免费额度与账单核对</span></a></article></li><li><article><h3>静态资源与存储回源核验</h3><p>核对缓存命中、媒体回源、权限有效期与故障恢复。</p><a href="catalog/packages/tate-delivery-fallback-review-1.0.0.zip">下载插件包 <span class="sr-only">静态资源与存储回源核验</span></a></article></li></ul></section><section id="engineering"><h2>工程与采购</h2><ul><li><article><h3>除尘风量与压损核算</h3><p>核对除尘系统风量工况、段落阻力、设备压损和风机选型依据。</p><a href="catalog/packages/tate-ventilation-design-review-1.0.0.zip">下载插件包 <span class="sr-only">除尘风量与压损核算</span></a></article></li><li><article><h3>管道保温工程量复核</h3><p>按模型构件、管径、实测长度和扣减规则计量保温。</p><a href="catalog/packages/tate-insulation-measurement-1.0.0.zip">下载插件包 <span class="sr-only">管道保温工程量复核</span></a></article></li><li><article><h3>供应商澄清与偏差台账</h3><p>将报价偏差、供货边界、技术澄清和责任人合并成可追踪台账。</p><a href="catalog/packages/tate-vendor-clarification-1.0.0.zip">下载插件包 <span class="sr-only">供应商澄清与偏差台账</span></a></article></li></ul></section><section id="collaboration"><h2>设计与协作</h2><ul><li><article><h3>设计组件变体与页面对照</h3><p>核对设计稿组件、实现状态、响应式断点和交互覆盖。</p><a href="catalog/packages/tate-design-variant-readback-1.0.0.zip">下载插件包 <span class="sr-only">设计组件变体与页面对照</span></a></article></li><li><article><h3>跨项目决策记录与追溯</h3><p>将会议结论、备选方案、决定人与回看条件整理成决策记录。</p><a href="catalog/packages/tate-decision-record-1.0.0.zip">下载插件包 <span class="sr-only">跨项目决策记录与追溯</span></a></article></li><li><article><h3>跨工具交付状态回读</h3><p>对照任务、文件、评审与通知回执，核实交付状态。</p><a href="catalog/packages/tate-delivery-status-readback-1.0.0.zip">下载插件包 <span class="sr-only">跨工具交付状态回读</span></a></article></li></ul></section><section id="office"><h2>文档与数据</h2><ul><li><article><h3>Excel 公式与金额复核</h3><p>抽查公式、币种、单位换算、合计和四舍五入。</p><a href="catalog/packages/tate-formula-review-1.0.0.zip">下载插件包 <span class="sr-only">Excel 公式与金额复核</span></a></article></li><li><article><h3>技术规范与图纸修订对照</h3><p>定位规范、图纸和合同附件的改动及受影响交付项。</p><a href="catalog/packages/tate-document-revision-matrix-1.0.0.zip">下载插件包 <span class="sr-only">技术规范与图纸修订对照</span></a></article></li><li><article><h3>项目数据与验收报表</h3><p>将数据检查、指标定义和可核验的图表写入项目报表。</p><a href="catalog/packages/tate-structured-report-evidence-1.0.0.zip">下载插件包 <span class="sr-only">项目数据与验收报表</span></a></article></li></ul></section><section id="automation"><h2>桌面与自动化</h2><ul><li><article><h3>桌面任务断点与交接恢复</h3><p>核对桌面操作会话、中断位置、权限归属和重复操作风险。</p><a href="catalog/packages/tate-desktop-checkpoint-resume-1.0.0.zip">下载插件包 <span class="sr-only">桌面任务断点与交接恢复</span></a></article></li><li><article><h3>批量导出回执与文件核验</h3><p>逐项匹配桌面导出操作、文件内容、版本和失败回执。</p><a href="catalog/packages/tate-export-artifact-review-1.0.0.zip">下载插件包 <span class="sr-only">批量导出回执与文件核验</span></a></article></li><li><article><h3>自动化流程试跑与重复执行核验</h3><p>用测试任务核对定时触发、重试、并发和失败恢复。</p><a href="catalog/packages/tate-automation-dry-run-1.0.0.zip">下载插件包 <span class="sr-only">自动化流程试跑与重复执行核验</span></a></article></li></ul></section></main>
-<footer class="wrap"><p>插件按需安装，运行时沿用 Tate 中的工具许可。</p></footer>
-</body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览和搜索 Tate Code 的项目插件，查看用途、权限与安装方式。">
+  <title>Tate Code 插件目录</title>
+  <link rel="stylesheet" href="directory.css?v=2">
+  <script src="directory.js?v=2" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="./">Tate Code</a>
+    <nav aria-label="目录导航">
+      <a href="#browse">发现插件</a>
+      <a href="#catalog-source">目录与安装</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="browse" class="browse" aria-labelledby="page-title">
+    <h1 id="page-title">插件目录</h1>
+    <p>按项目用途查找技能，查看插件详情并按需添加到 Tate。</p>
+    <div class="search-area" id="search-controls" hidden>
+      <form role="search" id="search-form">
+        <label class="sr-only" for="plugin-search">搜索插件</label>
+        <input id="plugin-search" type="search" placeholder="按名称、用途或插件 ID 搜索" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <div class="filters" id="category-filters" role="group" aria-label="按用途筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="dev" aria-pressed="false">开发与交付</button>
+        <button type="button" data-filter="media" aria-pressed="false">换月音乐与视频</button>
+        <button type="button" data-filter="miniapp" aria-pressed="false">微信小程序</button>
+        <button type="button" data-filter="cloud" aria-pressed="false">云运维</button>
+        <button type="button" data-filter="engineering" aria-pressed="false">工程与采购</button>
+        <button type="button" data-filter="collaboration" aria-pressed="false">设计与协作</button>
+        <button type="button" data-filter="office" aria-pressed="false">文档与数据</button>
+        <button type="button" data-filter="automation" aria-pressed="false">桌面与自动化</button>
+      </div>
+    </div>
+    <p class="results" id="result-count" role="status" aria-live="polite">24 个插件 · 8 个分类</p>
+    <div id="empty" class="empty" hidden>
+      <p>没有找到符合条件的插件。</p>
+      <button type="button" id="clear-filters">清除筛选</button>
+    </div>
+  </section>
+  <section class="plugin-group" data-category="dev" aria-labelledby="group-dev">
+    <h2 id="group-dev">开发与交付</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-pr-release-trace" data-version="1.0.0" data-download="catalog/packages/tate-pr-release-trace-1.0.0.zip" data-example="请使用「跨仓库 PR 交付核验」检查这个发布涉及的 PR，把提交、CI 和产物哈希列在一起。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-pr-release-trace" class="plugin-link">跨仓库 PR 交付核验</a></h3>
+          <p>核对多个仓库的 PR、依赖版本、CI 与发布产物对应关系。</p>
+          <noscript><a href="catalog/packages/tate-pr-release-trace-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-api-contract-drift" data-version="1.0.0" data-download="catalog/packages/tate-api-contract-drift-1.0.0.zip" data-example="请使用「API 契约与兼容性核对」比较这两个版本，列出影响旧客户端的参数、返回值和错误码变化。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-api-contract-drift" class="plugin-link">API 契约与兼容性核对</a></h3>
+          <p>对比 API 请求、错误码和响应字段，核对旧客户端兼容性。</p>
+          <noscript><a href="catalog/packages/tate-api-contract-drift-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-public-release-evidence" data-version="1.0.0" data-download="catalog/packages/tate-public-release-evidence-1.0.0.zip" data-example="请使用「发布版本证据核验」核对这个安装包的版本、哈希和构建回执，列出仍缺少的验收证据。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-public-release-evidence" class="plugin-link">发布版本证据核验</a></h3>
+          <p>从安装程序、版本清单和实机读回核对已发布版本。</p>
+          <noscript><a href="catalog/packages/tate-public-release-evidence-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section class="plugin-group" data-category="media" aria-labelledby="group-media">
+    <h2 id="group-media">换月音乐与视频</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-generation-state-audit" data-version="1.0.0" data-download="catalog/packages/tate-generation-state-audit-1.0.0.zip" data-example="请使用「生成任务状态与恢复核验」用已有任务检查刷新恢复、取消和重复提交，汇报实际状态。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-generation-state-audit" class="plugin-link">生成任务状态与恢复核验</a></h3>
+          <p>追踪歌曲或视频任务的提交、刷新恢复、取消、重试和结果归属。</p>
+          <noscript><a href="catalog/packages/tate-generation-state-audit-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-media-delivery-audit" data-version="1.0.0" data-download="catalog/packages/tate-media-delivery-audit-1.0.0.zip" data-example="请使用「试听、下载与媒体交付核验」检查这份成片的拖动播放、下载完整性和客户端兼容性。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-media-delivery-audit" class="plugin-link">试听、下载与媒体交付核验</a></h3>
+          <p>核对音视频兼容性、拖动播放、完整下载和文件匹配。</p>
+          <noscript><a href="catalog/packages/tate-media-delivery-audit-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-subtitle-export-check" data-version="1.0.0" data-download="catalog/packages/tate-subtitle-export-check-1.0.0.zip" data-example="请使用「歌词时间轴与字幕导出复核」对照这首歌的歌词和成片，标记字幕不同步的位置。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-subtitle-export-check" class="plugin-link">歌词时间轴与字幕导出复核</a></h3>
+          <p>逐段抽查歌词时间轴、字幕编码和导出成片。</p>
+          <noscript><a href="catalog/packages/tate-subtitle-export-check-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section class="plugin-group" data-category="miniapp" aria-labelledby="group-miniapp">
+    <h2 id="group-miniapp">微信小程序</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-miniapp-release-readback" data-version="1.0.0" data-download="catalog/packages/tate-miniapp-release-readback-1.0.0.zip" data-example="请使用「小程序版本提审与回读」核对当前版本、隐私指引和提审资料，给出缺项清单。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-miniapp-release-readback" class="plugin-link">小程序版本提审与回读</a></h3>
+          <p>核对小程序包版本、隐私指引、提审资料和渠道状态。</p>
+          <noscript><a href="catalog/packages/tate-miniapp-release-readback-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-miniapp-consent-flow" data-version="1.0.0" data-download="catalog/packages/tate-miniapp-consent-flow-1.0.0.zip" data-example="请使用「小程序隐私授权流程验收」在测试账号上验证拒绝、再次授权和撤回三个流程。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-miniapp-consent-flow" class="plugin-link">小程序隐私授权流程验收</a></h3>
+          <p>用测试账号核对授权、拒绝、撤销和数据最小化。</p>
+          <noscript><a href="catalog/packages/tate-miniapp-consent-flow-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-miniapp-event-idempotency" data-version="1.0.0" data-download="catalog/packages/tate-miniapp-event-idempotency-1.0.0.zip" data-example="请使用「活动报名与名额并发核验」检查测试活动的最后一个名额、重复报名和取消恢复。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-miniapp-event-idempotency" class="plugin-link">活动报名与名额并发核验</a></h3>
+          <p>用测试环境核对报名重复提交、剩余名额、取消与恢复。</p>
+          <noscript><a href="catalog/packages/tate-miniapp-event-idempotency-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section class="plugin-group" data-category="cloud" aria-labelledby="group-cloud">
+    <h2 id="group-cloud">云运维</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-private-path-inventory" data-version="1.0.0" data-download="catalog/packages/tate-private-path-inventory-1.0.0.zip" data-example="请使用「云内网访问路径查验」依据已授权证据核对 DNS、VPC 和实际访问路径。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-private-path-inventory" class="plugin-link">云内网访问路径查验</a></h3>
+          <p>按地域、VPC、DNS 和服务端回读核对云资源的实际访问路径。</p>
+          <noscript><a href="catalog/packages/tate-private-path-inventory-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-cloud-usage-reconcile" data-version="1.0.0" data-download="catalog/packages/tate-cloud-usage-reconcile-1.0.0.zip" data-example="请使用「免费额度与账单核对」对照账单与用量，列出免费额度、到期日和可能超额的项目。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-cloud-usage-reconcile" class="plugin-link">免费额度与账单核对</a></h3>
+          <p>对齐云资源用量、免费包有效期、剩余额度和账单条目。</p>
+          <noscript><a href="catalog/packages/tate-cloud-usage-reconcile-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-delivery-fallback-review" data-version="1.0.0" data-download="catalog/packages/tate-delivery-fallback-review-1.0.0.zip" data-example="请使用「静态资源与存储回源核验」用测试媒体核对缓存、私网回源以及故障后的访问结果。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-delivery-fallback-review" class="plugin-link">静态资源与存储回源核验</a></h3>
+          <p>核对缓存命中、媒体回源、权限有效期与故障恢复。</p>
+          <noscript><a href="catalog/packages/tate-delivery-fallback-review-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section class="plugin-group" data-category="engineering" aria-labelledby="group-engineering">
+    <h2 id="group-engineering">工程与采购</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-ventilation-design-review" data-version="1.0.0" data-download="catalog/packages/tate-ventilation-design-review-1.0.0.zip" data-example="请使用「除尘风量与压损核算」逐段核对图纸和设备压损，列出证据不足的阻力项。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-ventilation-design-review" class="plugin-link">除尘风量与压损核算</a></h3>
+          <p>核对除尘系统风量工况、段落阻力、设备压损和风机选型依据。</p>
+          <noscript><a href="catalog/packages/tate-ventilation-design-review-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-insulation-measurement" data-version="1.0.0" data-download="catalog/packages/tate-insulation-measurement-1.0.0.zip" data-example="请使用「管道保温工程量复核」按模型构件核验管径、长度和扣减，给出可追溯工程量表。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-insulation-measurement" class="plugin-link">管道保温工程量复核</a></h3>
+          <p>按模型构件、管径、实测长度和扣减规则计量保温。</p>
+          <noscript><a href="catalog/packages/tate-insulation-measurement-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-vendor-clarification" data-version="1.0.0" data-download="catalog/packages/tate-vendor-clarification-1.0.0.zip" data-example="请使用「供应商澄清与偏差台账」对比供应商报价和技术要求，整理需要澄清的条款。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-vendor-clarification" class="plugin-link">供应商澄清与偏差台账</a></h3>
+          <p>将报价偏差、供货边界、技术澄清和责任人合并成可追踪台账。</p>
+          <noscript><a href="catalog/packages/tate-vendor-clarification-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section class="plugin-group" data-category="collaboration" aria-labelledby="group-collaboration">
+    <h2 id="group-collaboration">设计与协作</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-design-variant-readback" data-version="1.0.0" data-download="catalog/packages/tate-design-variant-readback-1.0.0.zip" data-example="请使用「设计组件变体与页面对照」比较批准设计稿与实际页面，检查窄屏和交互状态。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-design-variant-readback" class="plugin-link">设计组件变体与页面对照</a></h3>
+          <p>核对设计稿组件、实现状态、响应式断点和交互覆盖。</p>
+          <noscript><a href="catalog/packages/tate-design-variant-readback-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-decision-record" data-version="1.0.0" data-download="catalog/packages/tate-decision-record-1.0.0.zip" data-example="请使用「跨项目决策记录与追溯」把这次会议的实际决定、负责人和待确认项整理成记录。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-decision-record" class="plugin-link">跨项目决策记录与追溯</a></h3>
+          <p>将会议结论、备选方案、决定人与回看条件整理成决策记录。</p>
+          <noscript><a href="catalog/packages/tate-decision-record-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-delivery-status-readback" data-version="1.0.0" data-download="catalog/packages/tate-delivery-status-readback-1.0.0.zip" data-example="请使用「跨工具交付状态回读」核对这项任务、交付文件和评审回执是否指向同一版本。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-delivery-status-readback" class="plugin-link">跨工具交付状态回读</a></h3>
+          <p>对照任务、文件、评审与通知回执，核实交付状态。</p>
+          <noscript><a href="catalog/packages/tate-delivery-status-readback-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section class="plugin-group" data-category="office" aria-labelledby="group-office">
+    <h2 id="group-office">文档与数据</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-formula-review" data-version="1.0.0" data-download="catalog/packages/tate-formula-review-1.0.0.zip" data-example="请使用「Excel 公式与金额复核」抽查合计、币种和单位换算，并指出需修改的单元格。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-formula-review" class="plugin-link">Excel 公式与金额复核</a></h3>
+          <p>抽查公式、币种、单位换算、合计和四舍五入。</p>
+          <noscript><a href="catalog/packages/tate-formula-review-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-document-revision-matrix" data-version="1.0.0" data-download="catalog/packages/tate-document-revision-matrix-1.0.0.zip" data-example="请使用「技术规范与图纸修订对照」对比这两版文件，列出变更条款和受影响的交付项。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-document-revision-matrix" class="plugin-link">技术规范与图纸修订对照</a></h3>
+          <p>定位规范、图纸和合同附件的改动及受影响交付项。</p>
+          <noscript><a href="catalog/packages/tate-document-revision-matrix-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-structured-report-evidence" data-version="1.0.0" data-download="catalog/packages/tate-structured-report-evidence-1.0.0.zip" data-example="请使用「项目数据与验收报表」核对数据口径、重复记录和关键指标，再生成验收报表。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-structured-report-evidence" class="plugin-link">项目数据与验收报表</a></h3>
+          <p>将数据检查、指标定义和可核验的图表写入项目报表。</p>
+          <noscript><a href="catalog/packages/tate-structured-report-evidence-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section class="plugin-group" data-category="automation" aria-labelledby="group-automation">
+    <h2 id="group-automation">桌面与自动化</h2>
+    <ul class="plugin-grid">
+      <li data-plugin="tate-desktop-checkpoint-resume" data-version="1.0.0" data-download="catalog/packages/tate-desktop-checkpoint-resume-1.0.0.zip" data-example="请使用「桌面任务断点与交接恢复」先确认上一次成功操作和当前窗口状态，再从可验证的步骤续做。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-desktop-checkpoint-resume" class="plugin-link">桌面任务断点与交接恢复</a></h3>
+          <p>核对桌面操作会话、中断位置、权限归属和重复操作风险。</p>
+          <noscript><a href="catalog/packages/tate-desktop-checkpoint-resume-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-export-artifact-review" data-version="1.0.0" data-download="catalog/packages/tate-export-artifact-review-1.0.0.zip" data-example="请使用「批量导出回执与文件核验」逐项核对导出清单、文件内容和失败回执。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-export-artifact-review" class="plugin-link">批量导出回执与文件核验</a></h3>
+          <p>逐项匹配桌面导出操作、文件内容、版本和失败回执。</p>
+          <noscript><a href="catalog/packages/tate-export-artifact-review-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+      <li data-plugin="tate-automation-dry-run" data-version="1.0.0" data-download="catalog/packages/tate-automation-dry-run-1.0.0.zip" data-example="请使用「自动化流程试跑与重复执行核验」在测试环境验证重复触发、超时和取消恢复。">
+        <article class="plugin-card">
+          <h3><a href="?plugin=tate-automation-dry-run" class="plugin-link">自动化流程试跑与重复执行核验</a></h3>
+          <p>用测试任务核对定时触发、重试、并发和失败恢复。</p>
+          <noscript><a href="catalog/packages/tate-automation-dry-run-1.0.0.zip">下载插件包</a></noscript>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section id="catalog-source" class="source" aria-labelledby="source-title">
+    <h2 id="source-title">目录与安装</h2>
+    <p id="signature-status" role="status">Tate 签名目录</p>
+    <ol>
+      <li>下载信任描述文件。</li>
+      <li>在 Tate 打开「插件・技能 → 来源与导入」，导入文件并核对公钥指纹。</li>
+      <li>刷新目录后，在「发现」选择插件并确认安装。</li>
+    </ol>
+    <div class="actions">
+      <a class="primary" href="trust-descriptor.json" download>下载信任描述文件</a>
+      <a href="https://gcore.jsdelivr.net/gh/WP1011/tate-plugin-directory@main/docs/catalog/tate-index.json">查看签名索引</a>
+    </div>
+    <p class="fingerprint">公钥指纹 <code>50c35086a1141eb034840a169cbd1f25268a96725ab5011a7d9b097a8c1bcd18</code></p>
+  </section>
+</main>
+<dialog id="plugin-detail" aria-labelledby="detail-title">
+  <div class="dialog-body">
+    <div class="dialog-heading">
+      <div><p id="detail-category" class="category-label"></p><h2 id="detail-title"></h2></div>
+      <form method="dialog"><button type="submit" class="secondary" id="close-detail" autofocus>关闭</button></form>
+    </div>
+    <p id="detail-description" class="detail-description"></p>
+    <dl class="metadata">
+      <div><dt>内容</dt><dd>1 项 Skill</dd></div>
+      <div><dt>版本</dt><dd id="detail-version"></dd></div>
+      <div><dt>目录来源</dt><dd>Tate 签名目录</dd></div>
+      <div><dt>账号与连接</dt><dd>包内无外部账号连接</dd></div>
+    </dl>
+    <p class="permissions">运行技能时沿用 Tate 的工具和操作权限。</p>
+    <section class="example" aria-labelledby="example-title">
+      <h3 id="example-title">使用示例</h3>
+      <p id="example-text"></p>
+      <button type="button" data-copy="example" class="secondary">复制任务示例</button>
+    </section>
+    <div class="actions">
+      <button type="button" class="primary" id="show-install" aria-expanded="false" aria-controls="install-guide">查看安装步骤</button>
+      <a href="#" id="detail-download">下载 ZIP</a>
+      <button type="button" data-copy="link" class="secondary">复制详情链接</button>
+    </div>
+    <section id="install-guide" hidden aria-labelledby="install-title">
+      <h3 id="install-title">添加到 Tate</h3>
+      <ol>
+        <li>若尚未添加此目录，在 Tate 的「来源与导入」导入信任描述文件，核对指纹后刷新目录。</li>
+        <li>在「发现」搜索 <strong id="install-plugin-name"></strong>，打开详情并确认安装。</li>
+        <li>安装后，新建 Tate 任务并输入上面的使用示例。</li>
+      </ol>
+      <a href="trust-descriptor.json" download>下载信任描述文件</a>
+    </section>
+    <p class="copy-status" id="copy-status" role="status"></p>
+  </div>
+</dialog>
+</body>
+</html>
